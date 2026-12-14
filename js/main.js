@@ -162,6 +162,13 @@
         var data; try { data = JSON.parse(e.data); } catch (err) { return; }
         answered = true;
         if (handshake) { clearInterval(handshake); handshake = null; }
+        // If YouTube refuses to play (blocked network, region, removed
+        // video), drop the frame so the poster still shows.
+        if (data && data.event === 'onError') {
+          slot.classList.remove('is-playing');
+          if (reelFrame && reelFrame.parentNode) reelFrame.parentNode.removeChild(reelFrame);
+          return;
+        }
         var info = data && data.info;
         var state = (data && data.event === 'onStateChange') ? info
                   : (info && typeof info.playerState !== 'undefined') ? info.playerState : null;
