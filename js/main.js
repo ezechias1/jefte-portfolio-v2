@@ -175,7 +175,6 @@
         // Only fade in on a real "playing" (1). Buffering can come before a
         // refusal, and then the visitor would see YouTube's error screen.
         if (state === 1) slot.classList.add('is-playing');
-        else if (state === -1 || state === 5) slot.classList.remove('is-playing');
       });
       var start = function () {
         if (reelFrame) return;
