@@ -1,9 +1,10 @@
 /* ==========================================================================
    SonderScene — independent post-production studio, Cape Town.
 
-   Dark, quiet and cinematic: the work is the colour on the page, so the
-   page itself stays near-black with warm off-white type. One accent, a
-   tungsten amber, is used sparingly for small labels and focus states.
+   Dark and cinematic, with the confidence of a film poster: condensed
+   capitals against an italic serif, one hot tungsten-orange accent, and
+   marks borrowed from the edit suite (timecode, a playhead, viewfinder
+   corners, slates). The films stay the colour; the accent is the voice.
    ========================================================================== */
 
 :root {
@@ -15,9 +16,10 @@
   --text-faint: #6f6b65;
   --line: rgba(237, 232, 224, 0.12);
   --line-strong: rgba(237, 232, 224, 0.24);
-  --accent: #d9a55b;
+  --accent: #ff5a1f;
 
   --serif: "Instrument Serif", "Times New Roman", serif;
+  --cond: "Anton", "Impact", "Arial Narrow", sans-serif;
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
@@ -287,7 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .rec { display: inline-flex; align-items: center; gap: 10px; }
 .rec::before {
   content: ""; width: 7px; height: 7px; border-radius: 50%;
-  background: #d8453b;
+  background: var(--accent);
   animation: blink 1.6s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0.2; } }
@@ -420,7 +422,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
 .filter:hover { color: var(--text); border-color: var(--line-strong); }
-.filter[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.filter[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .filter sup { font-family: var(--mono); font-size: 9px; margin-left: 4px; letter-spacing: 0; }
 
 .work-group + .work-group { margin-top: clamp(80px, 10vw, 140px); }
@@ -592,6 +594,244 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .player-title { position: absolute; top: 30px; left: var(--gutter); right: 120px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 
+
+/* ==========================================================================
+   Personality layer
+   ========================================================================== */
+
+/* Poster type: condensed capitals beside the italic serif. */
+.cond {
+  font-family: var(--cond);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.display .cond { font-size: 0.9em; line-height: 0.95; }
+.display em, .hero-title em, .cta-title em, .manifesto-text em { color: var(--accent); }
+
+/* Header: the page is a timeline. Timecode follows the scroll and an
+   orange playhead runs along the bottom edge of the bar. */
+.brand { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.tc {
+  color: var(--text-faint);
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) { .tc { display: none; } }
+.playhead {
+  position: absolute; left: 0; bottom: -1px;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Hero */
+.hero h1.hero-title { max-width: none; margin: 0; font-weight: 400; }
+.hero-title .cond { font-size: clamp(40px, 11.2vw, 176px); line-height: 0.9; }
+.hero-title .serif {
+  font-family: var(--serif);
+  font-size: clamp(38px, 9.4vw, 150px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 700px) {
+  .hero-title .cond { font-size: 12vw; }
+  .hero-title .serif { font-size: 11vw; }
+}
+.hero-body { position: relative; z-index: 1; }
+
+/* Letterbox: the frame opens on load and settles to thin cinema bars. */
+.letterbox i {
+  position: absolute; left: 0; right: 0; z-index: 0;
+  height: 50%;
+  background: #000;
+  pointer-events: none;
+  animation: letterbox 1.5s var(--ease) 0.1s forwards;
+}
+.letterbox i:first-child { top: 0; transform-origin: 50% 0; }
+.letterbox i:last-child { bottom: 0; transform-origin: 50% 100%; }
+@keyframes letterbox { to { transform: scaleY(0.07); } }
+
+/* Viewfinder corners, used on the hero and on films you hover. */
+.vf {
+  --c: var(--accent); --l: 22px; --w: 2px;
+  position: absolute; inset: 16px; z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) left top / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) right top / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--w) var(--l);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.work-link:hover .vf, .work-link:focus-visible .vf { opacity: 1; transform: none; }
+.vf--hero {
+  --c: rgba(237, 232, 224, 0.5); --l: 28px; --w: 1px;
+  inset: 96px calc(var(--gutter) / 2) 20px;
+  z-index: 0;
+  opacity: 1; transform: none;
+}
+@media (max-width: 700px) { .vf--hero { display: none; } }
+
+/* Scrolling band of what we do, driven by the scroll, not a loop. */
+.band {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(18px, 2.4vw, 32px) 0;
+}
+.band-track {
+  display: flex; align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  width: max-content;
+  font-family: var(--cond);
+  text-transform: uppercase;
+  font-size: clamp(56px, 9vw, 148px);
+  line-height: 0.9;
+  white-space: nowrap;
+  will-change: transform;
+}
+.band-track .o { color: transparent; -webkit-text-stroke: 1px var(--text); }
+.band-track i { flex: none; width: 0.18em; height: 0.18em; border-radius: 50%; background: var(--accent); }
+
+/* Chapter numerals behind each section heading. */
+.section-head { position: relative; isolation: isolate; }
+.chapter {
+  position: absolute; right: 0; top: -0.18em; z-index: -1;
+  font-family: var(--cond);
+  font-size: clamp(120px, 21vw, 320px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  pointer-events: none;
+  user-select: none;
+}
+.section-head .label .mono { letter-spacing: 0.16em; }
+
+/* Services: big poster rows, an orange wipe on hover. */
+.service { position: relative; isolation: isolate; }
+.service h3 {
+  font-family: var(--cond);
+  text-transform: uppercase;
+  font-size: clamp(44px, 6.6vw, 112px);
+  line-height: 0.9;
+}
+.service-arrow { display: none; }
+@media (min-width: 900px) {
+  .service { padding: 44px 0; }
+  .service-arrow { display: block; grid-column: 4; justify-self: end; font-size: 32px; line-height: 1; transition: transform 0.6s var(--ease); }
+  .service:hover h3 { font-style: normal; }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .service::before {
+    content: ""; position: absolute; z-index: -1;
+    top: 0; bottom: 0; left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1);
+    background: var(--accent);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s var(--ease);
+  }
+  .service:hover::before { clip-path: inset(0 0 0 0); }
+  .service:hover, .service:hover p, .service:hover .mono { color: var(--bg); }
+  .service:hover .text-link { border-color: var(--bg); }
+  .service:hover .service-arrow { transform: translateX(-12px); }
+}
+
+/* Films: slates, bigger titles, a play cursor. */
+.slate {
+  position: absolute; top: 28px; left: 28px; z-index: 1;
+  padding: 6px 10px;
+  background: rgba(11, 11, 10, 0.74);
+  color: var(--text);
+  letter-spacing: 0.16em;
+}
+.work-title { font-size: clamp(30px, 3.2vw, 52px); }
+@media (min-width: 760px) { .work--wide .work-title { font-size: clamp(40px, 4.6vw, 76px); } }
+.work--vertical .work-title { font-size: clamp(20px, 1.8vw, 28px); }
+.work-link:hover .work-title { color: var(--accent); }
+.work-title { transition: color 0.4s var(--ease); }
+
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 150;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.cursor-in {
+  position: absolute; left: -52px; top: -52px;
+  width: 104px; height: 104px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: var(--bg);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.45s var(--ease);
+}
+.cursor-in::before {
+  content: ""; width: 0; height: 0;
+  border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+.cursor.is-on .cursor-in { transform: scale(1); }
+.has-cursor .work-link { cursor: none; }
+.has-cursor .work-play { display: none; }
+
+/* Manifesto: the word "sonder", lit word by word as you scroll. */
+.manifesto { padding: clamp(120px, 16vw, 240px) 0; border-top: 1px solid var(--line); }
+.manifesto .label { display: block; margin-bottom: 40px; }
+.manifesto .label .mono { color: var(--accent); }
+.manifesto-text {
+  margin: 0; max-width: 16em;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.6vw, 92px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.js .manifesto-text .w { opacity: 0.16; transition: opacity 0.35s linear; }
+.js .manifesto-text .w.is-lit { opacity: 1; }
+
+/* Closing call to action. */
+.cta { overflow: hidden; }
+.cta .label .mono { color: var(--accent); }
+.cta-title { margin: 28px 0 0; font-weight: 400; }
+.cta-title .cond { display: block; font-size: clamp(60px, 13vw, 210px); line-height: 0.88; }
+.cta-title em { display: block; font-family: var(--serif); font-size: clamp(54px, 11vw, 184px); line-height: 0.98; letter-spacing: -0.02em; }
+.cta-row { margin-top: 56px; }
+.cta-disc {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: clamp(148px, 14vw, 200px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent); color: var(--bg);
+  text-align: center;
+  font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0.2em; text-transform: uppercase;
+  transition: transform 0.6s var(--ease), background 0.4s var(--ease);
+}
+.cta-arrow { position: absolute; top: 20%; right: 22%; font-size: 18px; letter-spacing: 0; transition: transform 0.5s var(--ease); }
+.cta-disc:hover { transform: rotate(-8deg) scale(1.04); background: var(--text); }
+.cta-disc:hover .cta-arrow { transform: translate(4px, -4px); }
+
+/* Footer: the name, as big as the screen allows. */
+.footer-mark {
+  display: block;
+  margin: 0 0 32px;
+  font-family: var(--cond);
+  text-transform: uppercase;
+  font-size: min(15.2vw, 224px);
+  line-height: 0.82;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--text);
+}
+.footer-mark span { color: var(--accent); }
+
 /* ---------- Reveal on scroll ---------- */
 
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
@@ -614,5 +854,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   body::after { animation: none; }
   .hero h1 .line > span { transform: none; }
   .hero-row { opacity: 1; }
+  .letterbox i { animation: none; transform: scaleY(0.07); }
+  .band-track { transform: none !important; }
+  .js .manifesto-text .w { opacity: 1; }
   .js .reveal { opacity: 1; transform: none; }
 }

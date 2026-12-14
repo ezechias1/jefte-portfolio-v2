@@ -9,7 +9,9 @@
  *  6. Video player (opens any [data-video] link in a lightbox)
  *  7. Hero reel (muted, looping, behind the headline)
  *  8. Work filters
- *  9. Project form (sends through Web3Forms)
+ *  9. Project form
+ * 10. Timeline: scroll timecode, playhead, word band, manifesto
+ * 11. Play cursor over films (sends through Web3Forms)
  */
 (function () {
   'use strict';
@@ -287,5 +289,106 @@
         .catch(function () { say('error', 'Sorry, that didn&rsquo;t send. ' + fallbackHtml); })
         .then(function () { submit.disabled = false; });
     });
+  }
+  /* 10. Timeline ----------------------------------------------------------
+     The page reads like an edit: the header timecode follows the scroll at
+     24 frames a second (one frame per 3px), the playhead shows how far
+     through the page you are, the word band slides with the scroll and the
+     manifesto lights up word by word. One rAF-throttled scroll handler. */
+  var tcEl = document.querySelector('[data-tc]');
+  var headEl = document.querySelector('[data-playhead]');
+  var band = document.querySelector('[data-band]');
+  var mani = document.querySelector('[data-manifesto]');
+  var words = [];
+  if (mani) {
+    var target = mani.querySelector('[data-words]');
+    var wrapWords = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var span = document.createElement('span');
+            span.className = 'w';
+            span.textContent = part;
+            frag.appendChild(span);
+            words.push(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrapWords(child);
+        }
+      });
+    };
+    if (target) wrapWords(target);
+  }
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var ticking = false;
+  var paint = function () {
+    ticking = false;
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+    var max = Math.max(1, document.documentElement.scrollHeight - vh);
+    if (tcEl) {
+      var f = Math.round(y / 3);
+      tcEl.textContent = pad(Math.floor(f / 86400)) + ':' + pad(Math.floor(f / 1440) % 60) + ':' +
+        pad(Math.floor(f / 24) % 60) + ':' + pad(f % 24);
+    }
+    if (headEl) headEl.style.transform = 'scaleX(' + Math.min(1, y / max).toFixed(4) + ')';
+    if (band && !reduceMotion) {
+      var r = band.getBoundingClientRect();
+      var shift = (vh - r.top) * 0.35;
+      band.style.transform = 'translate3d(' + (-shift).toFixed(1) + 'px,0,0)';
+    }
+    if (words.length) {
+      var lit = words.length;
+      if (!reduceMotion) {
+        var m = mani.getBoundingClientRect();
+        var prog = (vh * 0.85 - m.top) / (m.height * 0.75);
+        lit = Math.round(Math.max(0, Math.min(1, prog)) * words.length);
+      }
+      for (var i = 0; i < words.length; i++) words[i].classList.toggle('is-lit', i < lit);
+    }
+  };
+  var onTimeline = function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+  };
+  window.addEventListener('scroll', onTimeline, { passive: true });
+  window.addEventListener('resize', onTimeline);
+  paint();
+
+  /* 11. Play cursor -------------------------------------------------------
+     On a mouse, an orange "Play" disc follows the pointer over any film.
+     Touch screens keep the plain Play label. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var films = document.querySelectorAll('.work-link');
+    if (films.length) {
+      doc.classList.add('has-cursor');
+      var cur = document.createElement('div');
+      cur.className = 'cursor';
+      cur.setAttribute('aria-hidden', 'true');
+      cur.innerHTML = '<span class="cursor-in">Play</span>';
+      document.body.appendChild(cur);
+      var tx = -200, ty = -200, cx = -200, cy = -200, running = false;
+      var follow = function () {
+        cx += (tx - cx) * (reduceMotion ? 1 : 0.22);
+        cy += (ty - cy) * (reduceMotion ? 1 : 0.22);
+        cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+        if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) window.requestAnimationFrame(follow);
+        else running = false;
+      };
+      document.addEventListener('mousemove', function (e) {
+        tx = e.clientX; ty = e.clientY;
+        if (!running) { running = true; window.requestAnimationFrame(follow); }
+      }, { passive: true });
+      films.forEach(function (f) {
+        f.addEventListener('mouseenter', function (e) {
+          if (!cur.classList.contains('is-on')) { cx = tx = e.clientX; cy = ty = e.clientY; }
+          cur.classList.add('is-on');
+        });
+        f.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
+      });
+    }
   }
 })();

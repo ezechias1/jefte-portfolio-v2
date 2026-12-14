@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "SonderScene", "url": "https://storybox-studios.vercel.app/", "logo": "https://storybox-studios.vercel.app/images/apple-touch-icon.png", "description": "Independent post-production studio in Cape Town: editing, colour, sound design and production.", "email": "jeftenotwstudios@gmail.com", "telephone": "+27761708151", "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressCountry": "ZA"}, "founder": {"@type": "Person", "name": "Jefte Mulamba"}, "sameAs": ["https://instagram.com/jeftes_photography", "https://youtube.com/@jefte"]}</script>
 </head>
@@ -37,7 +37,10 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+      <div class="brand">
+        <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+        <span class="tc mono" data-tc aria-hidden="true">00:00:00:00</span>
+      </div>
       <nav class="header-nav" aria-label="Main">
         <a href="/work">Work</a>
         <a href="/about">About</a>
@@ -48,6 +51,7 @@
         <span class="bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
+    <span class="playhead" data-playhead aria-hidden="true"></span>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
@@ -79,12 +83,14 @@
         <div class="hero-frame"></div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
+      <span class="vf vf--hero" aria-hidden="true"></span>
+      <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
 
       <div class="wrap hero-body">
         <span class="label">Independent post-production studio &middot; Cape Town</span>
-        <h1 class="display display--xl">
-          <span class="line"><span>Every story has</span></span>
-          <span class="line"><span>a world of <em>its own.</em></span></span>
+        <h1 class="hero-title">
+          <span class="line"><span class="cond">Every story has</span></span>
+          <span class="line"><span class="serif">a world of <em>its own.</em></span></span>
         </h1>
         <div class="hero-row">
           <p class="lede">We shape raw footage into considered visual stories.</p>
@@ -101,12 +107,19 @@
       </div>
     </section>
 
+    <div class="band" aria-hidden="true">
+      <div class="band-track" data-band>
+        <span>Editing</span><i></i><span class="o">Colour</span><i></i><span>Sound design</span><i></i><span class="o">Finishing</span><i></i><span>Trailers</span><i></i><span class="o">Documentary</span><i></i><span>Short films</span><i></i><span>Editing</span><i></i><span class="o">Colour</span><i></i><span>Sound design</span><i></i><span class="o">Finishing</span><i></i><span>Trailers</span><i></i><span class="o">Documentary</span><i></i><span>Short films</span><i></i><span>Editing</span><i></i><span class="o">Colour</span><i></i><span>Sound design</span><i></i><span class="o">Finishing</span><i></i><span>Trailers</span><i></i><span class="o">Documentary</span><i></i><span>Short films</span><i></i>
+      </div>
+    </div>
+
     <section class="section" id="services">
       <div class="wrap">
         <div class="section-head section-head--split">
+          <span class="chapter" aria-hidden="true">01</span>
           <div>
-            <span class="label reveal"><span class="mono">01</span> What we do</span>
-            <h2 class="display display--lg reveal" style="margin-top:28px">The story doesn&rsquo;t end <em>in the edit.</em></h2>
+            <span class="label reveal"><span class="mono">Scene 01</span> &nbsp;What we do</span>
+            <h2 class="display display--lg reveal" style="margin-top:28px"><span class="cond">The story doesn&rsquo;t end</span> <em>in the edit.</em></h2>
           </div>
           <p class="lede reveal">From editorial to colour, sound and finishing, we bring every detail together into one complete piece of film.</p>
         </div>
@@ -121,13 +134,13 @@
           <span class="mono">02</span>
           <h3>Colour &amp; Finishing</h3>
           <p>Grading in DaVinci Resolve, titles and motion graphics, and finished files for broadcast, web and every social format.</p>
-          <span></span>
+          <span class="service-arrow" aria-hidden="true">&rarr;</span>
         </li>
         <li class="service reveal">
           <span class="mono">03</span>
           <h3>Sound Design</h3>
           <p>Clean dialogue, layered atmosphere and a final mix that carries the picture instead of fighting it.</p>
-          <span></span>
+          <span class="service-arrow" aria-hidden="true">&rarr;</span>
         </li>
         <li class="service reveal">
           <span class="mono">04</span>
@@ -142,9 +155,10 @@
     <section class="section" id="work">
       <div class="wrap">
         <div class="section-head section-head--split">
+          <span class="chapter" aria-hidden="true">02</span>
           <div>
-            <span class="label reveal"><span class="mono">02</span> Selected work</span>
-            <h2 class="display display--lg reveal" style="margin-top:28px">Stories we&rsquo;ve <em>helped shape.</em></h2>
+            <span class="label reveal"><span class="mono">Scene 02</span> &nbsp;Selected work</span>
+            <h2 class="display display--lg reveal" style="margin-top:28px"><span class="cond">Stories we&rsquo;ve</span> <em>helped shape.</em></h2>
           </div>
           <p class="lede reveal">Trailers and promos, documentary, behind the scenes, events, social and short films.</p>
         </div>
@@ -153,6 +167,8 @@
           <a class="work-link" href="https://youtu.be/nRXGHxlPu4A" target="_blank" rel="noopener" data-video="nRXGHxlPu4A" data-title="The Lembwas">
             <div class="work-media">
               <img src="https://i.ytimg.com/vi/nRXGHxlPu4A/maxresdefault.jpg" data-yt-thumb="nRXGHxlPu4A" alt="Still from The Lembwas" loading="lazy" decoding="async">
+              <span class="vf" aria-hidden="true"></span>
+              <span class="slate mono" aria-hidden="true">SC 01 &middot; 2024</span>
               <span class="work-play">Play</span>
             </div>
             <div class="work-meta">
@@ -166,6 +182,8 @@
           <a class="work-link" href="https://youtu.be/U0Hsu7lmkVY" target="_blank" rel="noopener" data-video="U0Hsu7lmkVY" data-title="Boost Africa NGO">
             <div class="work-media">
               <img src="https://i.ytimg.com/vi/U0Hsu7lmkVY/maxresdefault.jpg" data-yt-thumb="U0Hsu7lmkVY" alt="Still from Boost Africa NGO" loading="lazy" decoding="async">
+              <span class="vf" aria-hidden="true"></span>
+              <span class="slate mono" aria-hidden="true">SC 02 &middot; 2024</span>
               <span class="work-play">Play</span>
             </div>
             <div class="work-meta">
@@ -179,6 +197,8 @@
           <a class="work-link" href="https://youtu.be/83xiYw1awkE" target="_blank" rel="noopener" data-video="83xiYw1awkE" data-title="For My Brothers Back Home">
             <div class="work-media">
               <img src="https://i.ytimg.com/vi/83xiYw1awkE/maxresdefault.jpg" data-yt-thumb="83xiYw1awkE" alt="Still from For My Brothers Back Home" loading="lazy" decoding="async">
+              <span class="vf" aria-hidden="true"></span>
+              <span class="slate mono" aria-hidden="true">SC 03 &middot; 2024</span>
               <span class="work-play">Play</span>
             </div>
             <div class="work-meta">
@@ -192,6 +212,8 @@
           <a class="work-link" href="https://youtu.be/Tak3udb7nVI" target="_blank" rel="noopener" data-video="Tak3udb7nVI" data-title="Average Joe: The Love Story">
             <div class="work-media">
               <img src="https://i.ytimg.com/vi/Tak3udb7nVI/maxresdefault.jpg" data-yt-thumb="Tak3udb7nVI" alt="Still from Average Joe: The Love Story" loading="lazy" decoding="async">
+              <span class="vf" aria-hidden="true"></span>
+              <span class="slate mono" aria-hidden="true">SC 04 &middot; 2024</span>
               <span class="work-play">Play</span>
             </div>
             <div class="work-meta">
@@ -209,6 +231,13 @@
       </div>
     </section>
 
+    <section class="manifesto" data-manifesto>
+      <div class="wrap">
+        <span class="label"><span class="mono">Sonder</span> &nbsp;noun</span>
+        <p class="manifesto-text" data-words>The quiet realisation that every passer-by lives a life as full and complicated as your own. <em>That idea is the brief for everything we cut.</em></p>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="wrap split">
         <figure class="frame frame--portrait reveal">
@@ -216,7 +245,7 @@
           <figcaption>The edit suite &middot; Cape Town</figcaption>
         </figure>
         <div class="prose reveal">
-          <span class="label"><span class="mono" style="color:var(--accent)">03</span> &nbsp;About</span>
+          <span class="label"><span class="mono" style="color:var(--accent)">Scene 03</span> &nbsp;About</span>
           <h2 class="display display--md">A considered approach to <em>every frame.</em></h2>
           <p>SonderScene is an independent post-production studio working with filmmakers, agencies and brands to bring ideas to life through thoughtful editing and visual storytelling.</p>
           <p>Founded by editor and filmmaker Jefte Mulamba, the studio has spent five years cutting trailers, documentaries, events and short films, always with the same aim: make people feel something.</p>
@@ -227,11 +256,11 @@
 
     <section class="section cta">
       <div class="wrap">
-        <span class="label reveal">Start a project</span>
-        <h2 class="display display--lg reveal" style="margin-top:28px">Have a story <em>in mind?</em></h2>
+        <span class="label reveal"><span class="mono">Final scene</span> &nbsp;Start a project</span>
+        <h2 class="cta-title reveal"><span class="cond">Have a story</span> <em>in mind?</em></h2>
         <div class="cta-row reveal">
           <p class="lede">Let&rsquo;s make something worth watching.</p>
-          <a class="btn btn--solid" href="/contact">Start a project <span aria-hidden="true">&nearr;</span></a>
+          <a class="cta-disc" href="/contact"><span>Start a<br>project</span><span class="cta-arrow" aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
     </section>
@@ -263,6 +292,7 @@
           </ul>
         </div>
       </div>
+      <a class="footer-mark" href="/" aria-hidden="true" tabindex="-1">Sonderscene<span>.</span></a>
       <div class="footer-bottom label">
         <span>SonderScene &middot; Cape Town, South Africa</span>
         <span>&copy; <span data-year>2026</span> SonderScene</span>

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -36,7 +36,10 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+      <div class="brand">
+        <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+        <span class="tc mono" data-tc aria-hidden="true">00:00:00:00</span>
+      </div>
       <nav class="header-nav" aria-label="Main">
         <a href="/work">Work</a>
         <a href="/about" aria-current="page">About</a>
@@ -47,6 +50,7 @@
         <span class="bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
+    <span class="playhead" data-playhead aria-hidden="true"></span>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
@@ -75,7 +79,7 @@
     <section class="page-hero">
       <div class="wrap">
         <span class="label">About the studio</span>
-        <h1 class="display display--xl">A considered approach to <em>every frame.</em></h1>
+        <h1 class="display display--xl"><span class="cond">A considered approach to</span> <em>every frame.</em></h1>
         <p class="lede">SonderScene is an independent post-production studio working with filmmakers, agencies and brands to bring ideas to life through thoughtful editing and visual storytelling.</p>
       </div>
     </section>
@@ -169,11 +173,11 @@
 
     <section class="section cta">
       <div class="wrap">
-        <span class="label reveal">Start a project</span>
-        <h2 class="display display--lg reveal" style="margin-top:28px">Have a story <em>in mind?</em></h2>
+        <span class="label reveal"><span class="mono">Final scene</span> &nbsp;Start a project</span>
+        <h2 class="cta-title reveal"><span class="cond">Have a story</span> <em>in mind?</em></h2>
         <div class="cta-row reveal">
           <p class="lede">Let&rsquo;s make something worth watching.</p>
-          <a class="btn btn--solid" href="/contact">Start a project <span aria-hidden="true">&nearr;</span></a>
+          <a class="cta-disc" href="/contact"><span>Start a<br>project</span><span class="cta-arrow" aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
     </section>
@@ -205,6 +209,7 @@
           </ul>
         </div>
       </div>
+      <a class="footer-mark" href="/" aria-hidden="true" tabindex="-1">Sonderscene<span>.</span></a>
       <div class="footer-bottom label">
         <span>SonderScene &middot; Cape Town, South Africa</span>
         <span>&copy; <span data-year>2026</span> SonderScene</span>

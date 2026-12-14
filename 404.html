@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <meta name="robots" content="noindex">
 </head>
@@ -37,7 +37,10 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+      <div class="brand">
+        <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+        <span class="tc mono" data-tc aria-hidden="true">00:00:00:00</span>
+      </div>
       <nav class="header-nav" aria-label="Main">
         <a href="/work">Work</a>
         <a href="/about">About</a>
@@ -48,6 +51,7 @@
         <span class="bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
+    <span class="playhead" data-playhead aria-hidden="true"></span>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
@@ -108,6 +112,7 @@
           </ul>
         </div>
       </div>
+      <a class="footer-mark" href="/" aria-hidden="true" tabindex="-1">Sonderscene<span>.</span></a>
       <div class="footer-bottom label">
         <span>SonderScene &middot; Cape Town, South Africa</span>
         <span>&copy; <span data-year>2026</span> SonderScene</span>
