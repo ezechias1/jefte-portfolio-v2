@@ -9,8 +9,7 @@
  *  6. Video player (opens any [data-video] link in a lightbox)
  *  7. Hero reel (muted, looping, behind the headline)
  *  8. Work filters
- *  9. Stills viewer
- * 10. Project form (sends through Web3Forms)
+ *  9. Project form (sends through Web3Forms)
  */
 (function () {
   'use strict';
@@ -239,61 +238,7 @@
     apply(new URLSearchParams(window.location.search).get('c') || 'all', false);
   }
 
-  /* 9. Stills viewer ----------------------------------------------------- */
-  var stills = Array.prototype.slice.call(document.querySelectorAll('.still'));
-  if (stills.length) {
-    var viewer, vImg, vCount, index = 0;
-    var build = function () {
-      viewer = document.createElement('div');
-      viewer.className = 'viewer';
-      viewer.setAttribute('role', 'dialog');
-      viewer.setAttribute('aria-modal', 'true');
-      viewer.setAttribute('aria-label', 'Photo viewer');
-      viewer.innerHTML =
-        '<button type="button" class="viewer-close">Close &times;</button>' +
-        '<img alt="">' +
-        '<div class="viewer-bar"><button type="button" data-step="-1">&larr; Prev</button>' +
-        '<span class="mono viewer-count"></span>' +
-        '<button type="button" data-step="1">Next &rarr;</button></div>';
-      document.body.appendChild(viewer);
-      vImg = viewer.querySelector('img');
-      vCount = viewer.querySelector('.viewer-count');
-      viewer.querySelector('.viewer-close').addEventListener('click', hide);
-      viewer.querySelectorAll('[data-step]').forEach(function (b) {
-        b.addEventListener('click', function () { step(+b.getAttribute('data-step')); });
-      });
-      viewer.addEventListener('click', function (e) { if (e.target === viewer) hide(); });
-    };
-    var render = function () {
-      var s = stills[index];
-      vImg.src = s.getAttribute('data-full');
-      vImg.alt = s.querySelector('img').alt;
-      vCount.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(stills.length).padStart(2, '0');
-    };
-    var step = function (d) { index = (index + d + stills.length) % stills.length; render(); };
-    var show = function (i) {
-      if (!viewer) build();
-      lastFocus = document.activeElement;
-      index = i; render();
-      viewer.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      viewer.querySelector('.viewer-close').focus();
-    };
-    var hide = function () {
-      viewer.classList.remove('is-open');
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    };
-    stills.forEach(function (el, i) { el.addEventListener('click', function () { show(i); }); });
-    document.addEventListener('keydown', function (e) {
-      if (!viewer || !viewer.classList.contains('is-open')) return;
-      if (e.key === 'Escape') hide();
-      if (e.key === 'ArrowRight') step(1);
-      if (e.key === 'ArrowLeft') step(-1);
-    });
-  }
-
-  /* 10. Project form ------------------------------------------------------
+  /* 9. Project form ------------------------------------------------------
      Sends with Web3Forms (free; the access key is emailed to whoever signs
      up and is safe to have in the page). Until a key is pasted into the
      form's data-access-key, the form says plainly that it is not connected

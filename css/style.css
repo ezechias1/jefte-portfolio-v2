@@ -431,27 +431,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .work-group-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 44px); line-height: 1; margin: 0; }
 
-/* ---------- Stills strip ---------- */
-
-.stills-strip {
-  display: flex; gap: 12px;
-  overflow-x: auto; scroll-snap-type: x proximity;
-  padding: 0 var(--gutter) 18px;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
-}
-.still {
-  flex: 0 0 auto; height: clamp(240px, 36vw, 440px);
-  scroll-snap-align: start;
-  overflow: hidden; background: var(--bg-3);
-}
-.still img {
-  height: 100%; width: auto;
-  filter: saturate(0.85);
-  transition: transform 1.2s var(--ease), filter 0.6s;
-}
-.still:hover img { transform: scale(1.04); filter: saturate(1); }
-
 /* ---------- About ---------- */
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -612,22 +591,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .player-out:hover { color: var(--text); }
 .player-title { position: absolute; top: 30px; left: var(--gutter); right: 120px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Stills viewer */
-.viewer {
-  position: fixed; inset: 0; z-index: 200;
-  display: grid; place-items: center;
-  background: rgba(5, 5, 5, 0.96);
-  opacity: 0; visibility: hidden;
-  transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
-}
-.viewer.is-open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--ease); }
-.viewer img { max-width: calc(100vw - 2 * var(--gutter)); max-height: 80vh; object-fit: contain; }
-.viewer-bar {
-  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 20px;
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
-}
-.viewer-bar button { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; padding: 10px 0; }
-.viewer-close { position: absolute; top: 20px; right: var(--gutter); font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; padding: 10px 0; }
 
 /* ---------- Reveal on scroll ---------- */
 
