@@ -9,9 +9,10 @@
  *  6. Video player (opens any [data-video] link in a lightbox)
  *  7. Hero reel (muted, looping, behind the headline)
  *  8. Work filters
- *  9. Project form
+ *  9. Project form (sends through Web3Forms)
  * 10. Timeline: scroll timecode, playhead, word band, manifesto
- * 11. Play cursor over films (sends through Web3Forms)
+ * 11. Play cursor over films
+ * 12. Film previews: black and white to colour, muted clip on hover
  */
 (function () {
   'use strict';
@@ -390,5 +391,123 @@
         f.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
       });
     }
+  }
+  /* 12. Film previews -----------------------------------------------------
+     Films sit in black and white and turn to colour on hover. With a mouse,
+     resting on a film for a moment also plays a short muted preview: a
+     self-hosted clip when the card has one (data-clip), otherwise the
+     YouTube video itself, muted, from a few seconds in, looping on a short
+     stretch. It only fades in once it is really playing and is removed as
+     soon as the pointer leaves, so only one preview ever loads at a time.
+     Touch screens have no hover: films turn to colour as they reach the
+     middle of the screen, and no video loads until the visitor taps. */
+  var allFilms = Array.prototype.slice.call(document.querySelectorAll('.work-link'));
+  var fineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var netInfo = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+  var lightData = netInfo.saveData || /^(slow-)?2g$/.test(netInfo.effectiveType || '');
+
+  if (!fineHover && 'IntersectionObserver' in window && allFilms.length) {
+    var colourIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-colour', e.isIntersecting); });
+    }, { rootMargin: '-38% 0px -38% 0px' });
+    allFilms.forEach(function (f) { colourIO.observe(f); });
+  }
+
+  if (fineHover && !reduceMotion && !lightData && allFilms.length) {
+    var PREVIEW_DELAY = 280;   // ms of hovering before anything loads
+    var PREVIEW_LENGTH = 7;    // seconds of film before it loops back
+    var live = null;           // { link, slot, el, timer, loop }
+
+    var ytSend = function (frame, func, args) {
+      if (!frame || !frame.contentWindow) return;
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); } catch (err) {}
+    };
+
+    var stopPreview = function () {
+      if (!live) return;
+      var p = live; live = null;
+      clearTimeout(p.timer); clearInterval(p.loop); clearInterval(p.knock);
+      p.slot.classList.remove('is-playing');
+      setTimeout(function () {
+        if (p.el && p.el.parentNode && (!live || live.el !== p.el)) p.el.parentNode.removeChild(p.el);
+      }, 650);
+    };
+
+    var startPreview = function (link) {
+      var slot = link.querySelector('.work-preview');
+      if (!slot) return;
+      var id = link.getAttribute('data-video');
+      var clip = link.getAttribute('data-clip');
+      var vertical = link.hasAttribute('data-vertical');
+      var from = vertical ? 1 : 8;
+      var p = { link: link, slot: slot, el: null, timer: null, loop: null, knock: null, answered: false };
+      live = p;
+      p.timer = setTimeout(function () {
+        if (live !== p) return;
+        if (clip) {
+          var v = document.createElement('video');
+          v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+          v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+          v.preload = 'auto'; v.src = clip;
+          v.addEventListener('playing', function () { if (live === p) slot.classList.add('is-playing'); });
+          p.el = v; slot.appendChild(v);
+          var tryPlay = v.play && v.play();
+          if (tryPlay && tryPlay.catch) tryPlay.catch(function () {});
+          return;
+        }
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + [
+          'autoplay=1', 'mute=1', 'controls=0', 'start=' + from, 'loop=1', 'playlist=' + id,
+          'modestbranding=1', 'rel=0', 'playsinline=1', 'iv_load_policy=3',
+          'disablekb=1', 'fs=0', 'enablejsapi=1',
+          'origin=' + encodeURIComponent(location.origin)
+        ].join('&');
+        f.title = '';
+        f.setAttribute('aria-hidden', 'true');
+        f.setAttribute('tabindex', '-1');
+        f.setAttribute('allow', 'autoplay; encrypted-media');
+        f.addEventListener('load', function () {
+          var tries = 0;
+          var knock = function () {
+            try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'preview' }), '*'); } catch (err) {}
+            ytSend(f, 'addEventListener');
+          };
+          knock();
+          p.knock = setInterval(function () {
+            if (p.answered || ++tries > 24 || live !== p) { clearInterval(p.knock); return; }
+            knock();
+          }, 250);
+        });
+        p.el = f; slot.appendChild(f);
+      }, PREVIEW_DELAY);
+    };
+
+    window.addEventListener('message', function (e) {
+      if (!live || !live.el || live.el.tagName !== 'IFRAME' || e.source !== live.el.contentWindow) return;
+      var data; try { data = JSON.parse(e.data); } catch (err) { return; }
+      var p = live;
+      p.answered = true;
+      if (data && data.event === 'onError') { stopPreview(); return; }
+      var info = data && data.info;
+      var state = (data && data.event === 'onStateChange') ? info
+                : (info && typeof info.playerState !== 'undefined') ? info.playerState : null;
+      if (state === 1 && !p.slot.classList.contains('is-playing')) {
+        p.slot.classList.add('is-playing');
+        var from = p.link.hasAttribute('data-vertical') ? 1 : 8;
+        // Keep it a short preview: jump back to the start of the stretch.
+        p.loop = setInterval(function () { if (live === p) ytSend(p.el, 'seekTo', [from, true]); }, PREVIEW_LENGTH * 1000);
+      }
+    });
+
+    allFilms.forEach(function (link) {
+      link.addEventListener('mouseenter', function () {
+        if (live && live.link === link) return;
+        stopPreview(); startPreview(link);
+      });
+      link.addEventListener('mouseleave', function () { if (live && live.link === link) stopPreview(); });
+      link.addEventListener('click', stopPreview);
+    });
+    window.addEventListener('blur', stopPreview);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stopPreview(); });
   }
 })();
