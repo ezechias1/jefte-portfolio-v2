@@ -2,214 +2,216 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAF7F2">
-  <title>About — Storybox Studios</title>
-  <link rel="icon" href="images/icons/favicon.jpeg" type="image/jpeg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — SonderScene</title>
+  <meta name="description" content="SonderScene is an independent post-production studio in Cape Town, founded by film editor and videographer Jefte Mulamba.">
+  <link rel="canonical" href="https://storybox-studios.vercel.app/about">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SonderScene">
+  <meta property="og:title" content="About — SonderScene">
+  <meta property="og:description" content="SonderScene is an independent post-production studio in Cape Town, founded by film editor and videographer Jefte Mulamba.">
+  <meta property="og:url" content="https://storybox-studios.vercel.app/about">
+  <meta property="og:image" content="https://storybox-studios.vercel.app/images/og-sonderscene.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_ZA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — SonderScene">
+  <meta name="twitter:description" content="SonderScene is an independent post-production studio in Cape Town, founded by film editor and videographer Jefte Mulamba.">
+  <meta name="twitter:image" content="https://storybox-studios.vercel.app/images/og-sonderscene.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Syne:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav">
-    <div class="container flex-between">
-      <a href="index.html" class="nav-logo"><img src="images/logo.jpeg" alt="Storybox Studios" class="nav-logo-img"></a>
-      <div class="nav-links">
-        <a href="about.html">About</a>
-        <div class="nav-dropdown">
-          <span class="nav-dropdown-toggle">Services <span class="nav-dropdown-arrow">▾</span></span>
-          <div class="nav-dropdown-menu">
-            <a href="film-editing.html">Trailers</a>
-            <a href="videography.html">Behind The Scenes</a>
-            <a href="documentaries.html">Documentary</a>
-            <a href="social-media.html">Social Media</a>
-            <a href="events.html">Event</a>
-          </div>
-        </div>
-        
-        <a href="personal.html">Personal</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <a href="booking.html" class="nav-cta">Book a Session &rarr;</a>
-      <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="/" aria-label="SonderScene, home">Sonderscene<span>.</span></a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="/work">Work</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/contact">Start a project</a>
+      </nav>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu">
+        <span class="menu-word">Menu</span>
+        <span class="bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
     </div>
-  </nav>
-  <div class="nav-mobile">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="film-editing.html" class="nav-mobile-sub">Trailers</a>
-    <a href="videography.html" class="nav-mobile-sub">Behind The Scenes</a>
-    <a href="documentaries.html" class="nav-mobile-sub">Documentary</a>
-    <a href="social-media.html" class="nav-mobile-sub">Social Media</a>
-    <a href="events.html" class="nav-mobile-sub">Event</a>
-    <a href="personal.html">Personal</a>
-    <a href="contact.html">Contact</a>
-    <a href="booking.html" class="btn btn-primary" style="margin-top:24px;">Book Me</a>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="wrap">
+      <ul class="menu-links">
+        <li><a href="/"><span class="mono">01</span>Home</a></li>
+        <li><a href="/work"><span class="mono">02</span>Work</a></li>
+        <li><a href="/#services"><span class="mono">03</span>Services</a></li>
+        <li><a href="/about"><span class="mono">04</span>About</a></li>
+        <li><a href="/contact"><span class="mono">05</span>Start a project</a></li>
+      </ul>
+      <div class="menu-foot label">
+        <span>Cape Town, South Africa</span>
+        <div>
+          <a href="mailto:jeftenotwstudios@gmail.com">Email</a>
+          <a href="https://wa.me/27761708151" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/jeftes_photography" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://youtube.com/@jefte" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Hero: Full-bleed studio portrait + bio -->
-  <section class="about-hero-split">
-    <div class="about-hero-image">
-      <img src="images/about/jefte-studio.jpeg" alt="Jefte Mulamba in his editing studio">
-    </div>
-    <div class="about-hero-bio">
-      <p class="section-subtitle">Storybox Studios</p>
-      <h1>JEFTE <em>Mulamba</em></h1>
-      <p>Filmmaker, videographer and content creator based in Cape Town, South Africa. For over five years I've been capturing moments that matter &mdash; from intimate portraits to large-scale events, brand campaigns to personal passion projects.</p>
-      <p>My approach is rooted in intentional storytelling. Every frame serves a purpose, every edit carries emotion. The best visual work doesn't just document &mdash; it transforms how people see themselves and the world around them.</p>
-    </div>
-  </section>
+  <main id="main">
 
-  <!-- Info strip -->
-  <section class="section section--light" style="padding:40px 0;">
-    <div class="container">
-      <div class="info-grid">
-        <div class="info-item">
-          <p class="info-label">Based in</p>
-          <p class="info-value">Cape Town</p>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="label">About the studio</span>
+        <h1 class="display display--xl">A considered approach to <em>every frame.</em></h1>
+        <p class="lede">SonderScene is an independent post-production studio working with filmmakers, agencies and brands to bring ideas to life through thoughtful editing and visual storytelling.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="prose reveal">
+          <span class="label">The name</span>
+          <h2 class="display display--md">Sonder, <em>noun.</em></h2>
+          <p>The quiet realisation that every passer-by lives a life as full and complicated as your own.</p>
+          <p>That idea is the brief for everything we cut. Every person on screen carries a whole world with them, and the job of the edit is to let the audience feel it.</p>
         </div>
-        <div class="info-item">
-          <p class="info-label">Available for</p>
-          <p class="info-value">Local &amp; Travel</p>
-        </div>
-        <div class="info-item">
-          <p class="info-label">Languages</p>
-          <p class="info-value">English &amp; Afrikaans</p>
-        </div>
-        <div class="info-item">
-          <p class="info-label">Experience</p>
-          <p class="info-value">5+ Years</p>
+        <figure class="frame frame--landscape reveal">
+          <img src="/images/about/jefte-festival.jpeg" alt="Jefte filming at a night festival" loading="lazy" decoding="async" style="object-position:center 30%">
+          <figcaption>Festival night &middot; Event coverage</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split split--top">
+        <figure class="frame frame--portrait reveal">
+          <img src="/images/about/jefte-studio.jpeg" alt="Jefte Mulamba in his editing studio" loading="lazy" decoding="async">
+          <figcaption>Jefte Mulamba &middot; Founder</figcaption>
+        </figure>
+        <div class="prose reveal">
+          <span class="label">Founder</span>
+          <h2 class="display display--md">Jefte <em>Mulamba</em></h2>
+          <p>Jefte is a film editor, videographer and photographer based in Cape Town. For more than five years he has been capturing moments that matter, from intimate portraits to large events, brand campaigns to personal passion projects.</p>
+          <p>His approach is rooted in intentional storytelling. Every frame serves a purpose and every edit carries emotion. The best visual work doesn&rsquo;t just document; it changes how people see themselves and the world around them.</p>
+          <p>He has worked with brands, artists, couples and creatives across many industries, and brings the same craft and care to a wedding film, a music video or a corporate campaign that actually feels human.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Behind the Lens — photo mosaic -->
-  <section class="section section--dark reveal">
-    <div class="container">
-      <div class="section-intro">
-        <p class="section-subtitle">Behind the Lens</p>
-        <h2>Where the <em>magic happens</em></h2>
-        <p>From lakeside shoots to festival nights, from rocky coastlines to the editing suite &mdash; every location is a canvas.</p>
-      </div>
-      <div class="photo-mosaic">
-        <div class="photo-mosaic-item photo-mosaic-item--tall">
-          <img src="images/about/jefte-lakeside.jpeg" alt="Jefte filming by the lake with gimbal" loading="lazy">
-          <span class="photo-mosaic-caption">Lakeside &middot; On Location</span>
-        </div>
-        <div class="photo-mosaic-item">
-          <img src="images/about/jefte-beach.jpeg" alt="Jefte on the rocks with DJI Ronin" loading="lazy">
-          <span class="photo-mosaic-caption">Coastline &middot; Cape Town</span>
-        </div>
-        <div class="photo-mosaic-item">
-          <img src="images/about/jefte-mirror.jpeg" alt="Jefte mirror selfie with DSLR flash" loading="lazy" style="filter:brightness(1.4) contrast(1.1);">
-          <span class="photo-mosaic-caption">Self Portrait &middot; Behind the Camera</span>
-        </div>
-        <div class="photo-mosaic-item photo-mosaic-item--wide">
-          <img src="images/about/jefte-festival.jpeg" alt="Jefte shooting at a night festival" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;">
-          <span class="photo-mosaic-caption">Festival Night &middot; Event Coverage</span>
+    <section class="section">
+      <div class="wrap">
+        <div class="facts reveal">
+          <div class="fact"><span class="label">Projects delivered</span><div class="fact-value">150+</div></div>
+          <div class="fact"><span class="label">Years in the edit</span><div class="fact-value">5+</div></div>
+          <div class="fact"><span class="label">Happy clients</span><div class="fact-value">20+</div></div>
+          <div class="fact"><span class="label">Languages</span><div class="fact-value">EN &middot; AF</div></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- More about me -->
-  <section class="section section--light reveal">
-    <div class="container" style="max-width:720px;">
-      <p class="section-subtitle" style="margin-bottom:16px;">The Story</p>
-      <h2 style="margin-bottom:32px;">More than <em>a camera</em></h2>
-      <p>I've worked with brands, artists, couples, and creatives across diverse industries. Whether it's a cinematic wedding film, a hard-hitting music video, or a corporate campaign that actually feels human, I bring the same level of craft and care to every project.</p>
-      <p style="margin-top:16px;">When I'm not behind a camera or timeline, you'll find me exploring Cape Town's landscapes, experimenting with new techniques, and constantly pushing the boundaries of what visual storytelling can achieve.</p>
-    </div>
-  </section>
-
-  <section class="section section--dark reveal">
-    <div class="container">
-      <span class="section-number">02</span>
-      <p class="section-subtitle">Tools &amp; Skills</p>
-      <h2>The Craft</h2>
-      <div class="tools-grid">
-        <div class="tool-item">Adobe Premiere Pro</div>
-        <div class="tool-item">DaVinci Resolve</div>
-        <div class="tool-item">After Effects</div>
-        <div class="tool-item">Adobe Photoshop</div>
-        <div class="tool-item">Adobe Lightroom</div>
-        <div class="tool-item">Final Cut Pro</div>
-        <div class="tool-item">Cinema Cameras</div>
-        <div class="tool-item">Drone Piloting</div>
-        <div class="tool-item">Color Grading</div>
-        <div class="tool-item">Sound Design</div>
-        <div class="tool-item">Motion Graphics</div>
-        <div class="tool-item">Studio Lighting</div>
-        <div class="tool-item">Storyboarding</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--light reveal">
-    <div class="container">
-      <p class="section-subtitle">The Journey</p>
-      <h2>Timeline</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-year">2021</span>
-          <p class="timeline-desc">That's where it really started. No big setup, just curiosity. Got into editing first, trying to understand how stories are built through cuts, pacing, and emotion. Didn't know everything, but knew I liked the process of turning raw footage into something that <em>felt</em> like something.</p>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="label reveal">Behind the lens</span>
+            <h2 class="display display--md reveal" style="margin-top:28px">Where the work <em>happens.</em></h2>
+          </div>
+          <p class="lede reveal">Lakesides, coastlines, festival nights and the edit suite. Based in Cape Town, available for travel.</p>
         </div>
-        <div class="timeline-item">
-          <span class="timeline-year">2022</span>
-          <p class="timeline-desc">Started taking it seriously. Got deeper into Premiere Pro and DaVinci Resolve &mdash; not just learning how they work, but how to move fast and think inside them. Picked up graphic design alongside, building a fuller skillset. Started seeing everything as connected.</p>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-year">2023</span>
-          <p class="timeline-desc">Wanted more than just clean edits. Got into motion graphics and started learning Fusion in Resolve. Wasn't just cutting clips anymore &mdash; was creating visuals, adding layers, building moments from scratch. That shift changed how I saw editing completely.</p>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-year">2024</span>
-          <p class="timeline-desc">Got thrown into real environments. Live editing, sports, events &mdash; high pressure, fast turnaround, no room for hesitation. Had to trust my instincts, work fast, and make decisions on the spot. My editing became more about rhythm and energy than just clean cuts.</p>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-year">2025</span>
-          <p class="timeline-desc">Became more complete. Wasn't just editing anymore &mdash; was shooting too. Being behind the camera and then behind the edit gave me a different perspective. Started understanding the full process, from capturing the moment to shaping the final story.</p>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-year">2026</span>
-          <p class="timeline-desc">Now I know what I bring. After five years, I've built a style that feels like mine &mdash; cinematic, intentional, and driven by rhythm. Whether it's live edits, sports content, or crafted visual pieces, I focus on making people <em>feel</em> something.</p>
+        <div class="mosaic">
+          <figure class="frame frame--tall reveal"><img src="/images/about/jefte-lakeside.jpeg" alt="Jefte filming by a lake with a gimbal" loading="lazy" decoding="async"><figcaption>Lakeside &middot; On location</figcaption></figure>
+          <figure class="frame reveal"><img src="/images/about/jefte-beach.jpeg" alt="Jefte on the rocks with a camera rig" loading="lazy" decoding="async"><figcaption>Coastline &middot; Cape Town</figcaption></figure>
+          <figure class="frame reveal"><img src="/images/about/jefte-mirror.jpeg" alt="Jefte in a mirror with a camera and flash" loading="lazy" decoding="async" style="filter:brightness(1.3) saturate(0.85)"><figcaption>Self portrait</figcaption></figure>
+          <figure class="frame frame--wide reveal"><img src="/images/about/profile.jpeg" alt="Photographer above the clouds on a mountain" loading="lazy" decoding="async"><figcaption>Above the clouds</figcaption></figure>
         </div>
       </div>
-      <p style="margin-top:32px;font-style:italic;color:var(--accent);font-family:'Source Serif 4',serif;font-size:1.125rem;">At the core of it, I don't just edit videos &mdash; I build emotion into them.</p>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-compact">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo" style="display:inline-block;margin-bottom:12px;"><img src="images/logo.jpeg" alt="Storybox Studios" class="nav-logo-img nav-logo-img--footer"></a>
-          <p>Film &middot; Video &middot; Production</p>
+    <section class="section">
+      <div class="wrap split split--top">
+        <div class="prose reveal">
+          <span class="label">Tools &amp; craft</span>
+          <h2 class="display display--md">The <em>kit.</em></h2>
+          <p>Editing, grading and finishing happen in Premiere Pro and DaVinci Resolve, with After Effects and Fusion for motion work.</p>
+          <ul class="tools">
+            <li>Adobe Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li><li>Final Cut Pro</li><li>Photoshop</li><li>Lightroom</li><li>Colour grading</li><li>Sound design</li><li>Motion graphics</li><li>Cinema cameras</li><li>Drone piloting</li><li>Studio lighting</li><li>Storyboarding</li>
+          </ul>
         </div>
-        <div class="footer-nav">
-          <a href="index.html">Home</a>
-          <a href="portfolio.html">Work</a>
-          <a href="about.html">About</a>
-          <a href="booking.html">Book Me</a>
-          <a href="contact.html">Contact</a>
-        </div>
-        <div class="footer-social">
-          <a href="https://wa.me/27761708151" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a>
-          <a href="mailto:jeftenotwstudios@gmail.com" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Email</span></a>
-          <a href="tel:+27761708151" aria-label="Call"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></a>
-          <a href="https://instagram.com/jeftes_photography" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg><span>Instagram</span></a>
-          <a href="https://youtube.com/@jefte" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+        <div class="reveal">
+          <span class="label" style="display:block;margin-bottom:24px">Jefte&rsquo;s journey</span>
+          <ol class="timeline">
+            <li><span class="year">2021</span><p>That&rsquo;s where it really started. No big setup, just curiosity. Got into editing first, trying to understand how stories are built through cuts, pacing and emotion. Didn&rsquo;t know everything, but knew I liked the process of turning raw footage into something that <em>felt</em> like something.</p></li>
+            <li><span class="year">2022</span><p>Started taking it seriously. Got deeper into Premiere Pro and DaVinci Resolve, not just learning how they work, but how to move fast and think inside them. Picked up graphic design alongside, building a fuller skillset. Started seeing everything as connected.</p></li>
+            <li><span class="year">2023</span><p>Wanted more than just clean edits. Got into motion graphics and started learning Fusion in Resolve. Wasn&rsquo;t just cutting clips anymore; I was creating visuals, adding layers, building moments from scratch. That shift changed how I saw editing completely.</p></li>
+            <li><span class="year">2024</span><p>Got thrown into real environments. Live editing, sports, events: high pressure, fast turnaround, no room for hesitation. Had to trust my instincts, work fast and make decisions on the spot. My editing became more about rhythm and energy than just clean cuts.</p></li>
+            <li><span class="year">2025</span><p>Became more complete. Wasn&rsquo;t just editing anymore; I was shooting too. Being behind the camera and then behind the edit gave me a different perspective, from capturing the moment to shaping the final story.</p></li>
+            <li><span class="year">2026</span><p>Now I know what I bring. After five years, I&rsquo;ve built a style that feels like mine: cinematic, intentional and driven by rhythm. Whether it&rsquo;s live edits, sports content or crafted visual pieces, I focus on making people <em>feel</em> something.</p></li>
+          </ol>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Storybox Studios. All rights reserved.</p>
+      <div class="wrap">
+        <blockquote class="pull reveal">&ldquo;At the core of it, I don&rsquo;t just edit videos. I build emotion into them.&rdquo;<span class="label" style="display:block;margin-top:24px;font-style:normal">Jefte Mulamba</span></blockquote>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap">
+        <span class="label reveal">Start a project</span>
+        <h2 class="display display--lg reveal" style="margin-top:28px">Have a story <em>in mind?</em></h2>
+        <div class="cta-row reveal">
+          <p class="lede">Let&rsquo;s make something worth watching.</p>
+          <a class="btn btn--solid" href="/contact">Start a project <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="wordmark" href="/">Sonderscene<span>.</span></a>
+          <p>An independent post-production studio in Cape Town. Editing, colour, sound and production for film, brands and people with something to say.</p>
+        </div>
+        <div class="footer-col">
+          <span class="label">Studio</span>
+          <ul>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Start a project</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="label">Contact</span>
+          <ul>
+            <li><a href="mailto:jeftenotwstudios@gmail.com">Email</a></li>
+            <li><a href="https://wa.me/27761708151" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://instagram.com/jeftes_photography" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://youtube.com/@jefte" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom label">
+        <span>SonderScene &middot; Cape Town, South Africa</span>
+        <span>&copy; <span data-year>2026</span> SonderScene</span>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

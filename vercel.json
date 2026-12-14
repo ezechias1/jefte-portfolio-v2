@@ -1,0 +1,62 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio(.html)?",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/film-editing(.html)?",
+      "destination": "/work?c=trailers",
+      "permanent": false
+    },
+    {
+      "source": "/videography(.html)?",
+      "destination": "/work?c=bts",
+      "permanent": false
+    },
+    {
+      "source": "/documentaries(.html)?",
+      "destination": "/work?c=documentary",
+      "permanent": false
+    },
+    {
+      "source": "/social-media(.html)?",
+      "destination": "/work?c=social",
+      "permanent": false
+    },
+    {
+      "source": "/events(.html)?",
+      "destination": "/work?c=events",
+      "permanent": false
+    },
+    {
+      "source": "/personal(.html)?",
+      "destination": "/work?c=short-films",
+      "permanent": false
+    },
+    {
+      "source": "/booking(.html)?",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/quote(.html)?",
+      "destination": "/contact",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(css|js|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}
