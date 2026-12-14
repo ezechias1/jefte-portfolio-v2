@@ -172,7 +172,10 @@
         var info = data && data.info;
         var state = (data && data.event === 'onStateChange') ? info
                   : (info && typeof info.playerState !== 'undefined') ? info.playerState : null;
-        if (state === 1 || state === 3) slot.classList.add('is-playing');
+        // Only fade in on a real "playing" (1). Buffering can come before a
+        // refusal, and then the visitor would see YouTube's error screen.
+        if (state === 1) slot.classList.add('is-playing');
+        else if (state === -1 || state === 5) slot.classList.remove('is-playing');
       });
       var start = function () {
         if (reelFrame) return;
