@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);
 }
 .hero-body { padding-top: 140px; }
-.hero .label { display: block; margin-bottom: 28px; }
+.hero-body > .label { display: block; margin-bottom: 28px; }
 .hero h1 { max-width: 11.5em; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .hero h1 .line > span { display: inline-block; transform: translateY(105%); animation: rise 1.4s var(--ease) forwards; }
@@ -434,6 +434,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: flex; gap: 12px;
   overflow-x: auto; scroll-snap-type: x proximity;
   padding: 0 var(--gutter) 18px;
+  scroll-padding-inline: var(--gutter);
   scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
 }
 .still {
@@ -604,6 +605,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
   padding: 10px 0;
 }
+.player-out { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); color: var(--text-dim); border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; }
+.player-out:hover { color: var(--text); }
 .player-title { position: absolute; top: 30px; left: var(--gutter); right: 120px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Stills viewer */

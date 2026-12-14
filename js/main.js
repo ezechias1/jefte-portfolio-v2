@@ -101,6 +101,7 @@
     player.innerHTML =
       '<span class="player-title label"></span>' +
       '<button type="button" class="player-close">Close &times;</button>' +
+      '<a class="player-out label" target="_blank" rel="noopener">Watch on YouTube &nearr;</a>' +
       '<div class="player-box"></div>';
     document.body.appendChild(player);
     playerBox = player.querySelector('.player-box');
@@ -113,7 +114,8 @@
     lastFocus = document.activeElement;
     player.classList.toggle('is-vertical', !!vertical);
     playerTitle.textContent = title || '';
-    playerBox.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+    player.querySelector('.player-out').href = (vertical ? 'https://youtube.com/shorts/' : 'https://youtu.be/') + encodeURIComponent(id);
+    playerBox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + (title || 'Video').replace(/"/g, '&quot;') +
       '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     player.classList.add('is-open');
@@ -138,30 +140,64 @@
   });
 
   /* 7. Hero reel ----------------------------------------------------------
-     The poster shows straight away; the muted reel fades in over it once
-     YouTube has had time to start. Skipped for people who ask for less
-     motion and on very slow connections. */
+     The poster stays underneath for good. The muted reel only fades in
+     once the YouTube player itself says it is playing, so a slow phone,
+     a network that blocks YouTube or a missing codec leaves a good still
+     frame instead of a black box. Carried over from the August fix. */
   var hero = document.querySelector('[data-reel]');
   if (hero && !reduceMotion) {
-    var conn = navigator.connection || {};
-    if (!conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || '')) {
-      var id = hero.getAttribute('data-reel');
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+    if (!conn.saveData && !/^(slow-)?2g$/.test(conn.effectiveType || '')) {
+      var reelId = hero.getAttribute('data-reel');
       var slot = hero.querySelector('.hero-frame');
-      var start = function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-          '?autoplay=1&mute=1&loop=1&playlist=' + id +
-          '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3';
-        f.title = 'Showreel playing in the background';
-        f.setAttribute('allow', 'autoplay; encrypted-media');
-        f.setAttribute('tabindex', '-1');
-        f.addEventListener('load', function () {
-          setTimeout(function () { slot.classList.add('is-playing'); }, 1800);
-        });
-        slot.appendChild(f);
+      var reelFrame = null, answered = false, handshake = null;
+      var send = function (msg) {
+        if (reelFrame && reelFrame.contentWindow) {
+          try { reelFrame.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (err) {}
+        }
       };
-      if (document.readyState === 'complete') setTimeout(start, 400);
-      else window.addEventListener('load', function () { setTimeout(start, 400); });
+      var command = function (func) { send({ event: 'command', func: func, args: [] }); };
+      window.addEventListener('message', function (e) {
+        if (!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
+        var data; try { data = JSON.parse(e.data); } catch (err) { return; }
+        answered = true;
+        if (handshake) { clearInterval(handshake); handshake = null; }
+        var info = data && data.info;
+        var state = (data && data.event === 'onStateChange') ? info
+                  : (info && typeof info.playerState !== 'undefined') ? info.playerState : null;
+        if (state === 1 || state === 3) slot.classList.add('is-playing');
+      });
+      var start = function () {
+        if (reelFrame) return;
+        reelFrame = document.createElement('iframe');
+        reelFrame.src = 'https://www.youtube-nocookie.com/embed/' + reelId + '?' + [
+          'autoplay=1', 'mute=1', 'loop=1', 'playlist=' + reelId, 'controls=0',
+          'modestbranding=1', 'rel=0', 'playsinline=1', 'iv_load_policy=3',
+          'disablekb=1', 'fs=0', 'enablejsapi=1',
+          'origin=' + encodeURIComponent(location.origin)
+        ].join('&');
+        reelFrame.title = '';
+        reelFrame.setAttribute('aria-hidden', 'true');
+        reelFrame.setAttribute('allow', 'autoplay; encrypted-media');
+        reelFrame.setAttribute('tabindex', '-1');
+        reelFrame.addEventListener('load', function () {
+          var tries = 0;
+          var knock = function () { send({ event: 'listening', id: 'reel' }); command('addEventListener'); };
+          knock();
+          handshake = setInterval(function () {
+            if (answered || ++tries > 24) { clearInterval(handshake); handshake = null; return; }
+            knock();
+          }, 250);
+        });
+        slot.appendChild(reelFrame);
+      };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { command(e.isIntersecting ? 'playVideo' : 'pauseVideo'); });
+        }, { threshold: 0.15 }).observe(hero);
+      }
     }
   }
 
