@@ -404,6 +404,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5));
   pointer-events: none;
 }
+/* SonderScene tree watermark, faint in the corner of every film still */
+.wm {
+  position: absolute; right: 24px; bottom: 22px; z-index: 1;
+  width: 38px; height: 40px;
+  background: url("/images/watermark.png") center / contain no-repeat;
+  opacity: 0.5; pointer-events: none;
+}
+@media (max-width: 759px) { .wm { right: 14px; bottom: 12px; width: 29px; height: 30px; } }
 .work-play {
   position: absolute; left: 20px; bottom: 18px; z-index: 1;
   display: inline-flex; align-items: center; gap: 10px;
