@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://storybox-studios.vercel.app/sitemap.xml
+Sitemap: https://sonderscene.com/sitemap.xml
