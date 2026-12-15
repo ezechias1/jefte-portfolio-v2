@@ -600,7 +600,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (min-width: 900px) { .footer-top { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); } }
 .footer-top .wordmark { font-size: 15px; }
-.footer-clients { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.footer-clients { margin: 56px 0 72px; padding-top: 32px; border-top: 1px solid var(--line); }
 .footer-top p { color: var(--text-dim); margin: 16px 0 0; max-width: 26em; }
 .footer-col ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
 .footer-col a { color: var(--text-dim); transition: color 0.3s; }
