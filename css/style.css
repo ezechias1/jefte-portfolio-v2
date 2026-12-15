@@ -681,16 +681,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Hero */
 .hero h1.hero-title { max-width: none; margin: 0; font-weight: 400; }
-.hero-title .cond { font-size: clamp(40px, 11.2vw, 176px); line-height: 0.9; }
+.hero-title .cond { font-size: clamp(40px, 6.4vw, 104px); line-height: 0.92; }
 .hero-title .serif {
   font-family: var(--serif);
-  font-size: clamp(38px, 9.4vw, 150px);
-  line-height: 0.98;
+  font-size: clamp(36px, 5.4vw, 88px);
+  line-height: 1;
   letter-spacing: -0.02em;
 }
 @media (max-width: 700px) {
-  .hero-title .cond { font-size: 12vw; }
-  .hero-title .serif { font-size: 11vw; }
+  .hero-title .cond { font-size: 9.6vw; }
+  .hero-title .serif { font-size: 8.8vw; }
 }
 .hero-body { position: relative; z-index: 1; }
 
