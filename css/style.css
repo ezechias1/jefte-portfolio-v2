@@ -484,7 +484,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line);
 }
-@media (min-width: 760px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 759px) { .fact:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+.clients { padding-top: 40px; }
+.clients-list {
+  --logo-s: 1;
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 40px;
+}
+.client { color: var(--text-dim); transition: color 0.4s var(--ease); }
+.client:hover { color: var(--text); }
+.client svg { display: block; height: calc(var(--h) * var(--logo-s)); width: auto; }
+.client svg .fg { fill: currentColor !important; }
+.client svg .ko { fill: var(--bg) !important; }
+@media (max-width: 759px) {
+  .clients-list { --logo-s: 0.8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 36px 16px; }
+}
 .fact { padding: 28px 16px 28px 0; border-bottom: 1px solid var(--line); }
 .fact-value { font-family: var(--serif); font-size: clamp(32px, 3.6vw, 52px); line-height: 1; margin-top: 12px; }
 
