@@ -892,6 +892,92 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .notfound { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
 .notfound .display { margin: 24px 0 40px; }
 
+/* ---------- Languages ----------
+   The switch sits beside the menu button. Translated pages live under
+   /fr, /pt, /ar ... and are made by i18n/build.py. */
+
+.header-nav { margin-inline-start: auto; }
+.lang { position: relative; margin-inline-start: auto; }
+.lang summary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 2px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-dim);
+  cursor: pointer; list-style: none;
+  transition: color 0.3s;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--text); }
+.lang summary svg { flex: none; }
+.lang-list {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: -12px; z-index: 60;
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+  max-height: min(70vh, 560px); overflow-y: auto;
+  margin: 0; padding: 10px;
+  list-style: none;
+  columns: 2; column-gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.lang-list li { break-inside: avoid; }
+.lang-list a {
+  display: block; padding: 9px 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", var(--sans), sans-serif;
+  font-size: 14px; letter-spacing: 0; text-transform: none;
+  color: var(--text-dim);
+  transition: color 0.2s, background 0.2s;
+}
+.lang-list a:hover { color: var(--text); background: var(--bg-3); }
+.lang-list a[aria-current] { color: var(--accent); }
+@media (max-width: 899px) { .menu-toggle { margin-inline-start: 4px; } }
+
+/* The one-time offer of the visitor's own language. */
+.lang-offer {
+  position: fixed; z-index: 70;
+  inset-inline-start: var(--gutter); bottom: var(--gutter);
+  max-width: calc(100vw - 2 * var(--gutter));
+  display: flex; align-items: center; gap: 20px;
+  padding: 14px 16px 14px 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  font-family: system-ui, -apple-system, "Segoe UI", var(--sans), sans-serif;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.lang-offer.is-in { opacity: 1; transform: none; }
+.lang-offer-go { font-size: 15px; font-weight: 500; color: var(--text); }
+.lang-offer-go::after { content: " \2197"; color: var(--accent); }
+.lang-offer-go:hover { color: var(--accent); }
+.lang-offer-no { flex: none; color: var(--text-faint); padding: 6px 0; letter-spacing: 0.12em; }
+.lang-offer-no:hover { color: var(--text); }
+
+/* Scripts the poster fonts don't cover get a matching Noto face. Latin
+   letters (names, film titles) keep the site's own fonts where they can. */
+html:lang(ru) { --cond: "Oswald", "Anton", Impact, sans-serif; --serif: "Cormorant", "Instrument Serif", serif; }
+html:lang(ru) .cond { font-weight: 600; }
+html:lang(ar) {
+  --cond: "Noto Kufi Arabic", "Anton", sans-serif;
+  --serif: "Noto Naskh Arabic", "Instrument Serif", serif;
+  --sans: "Inter Tight", "Noto Sans Arabic", sans-serif;
+}
+html:lang(ar) .cond { font-weight: 800; }
+/* Arabic letters join up, so spacing them out breaks the words. */
+html:lang(ar) body, html:lang(ar) body * { letter-spacing: 0 !important; }
+html:lang(hi) { --cond: "Noto Sans Devanagari", sans-serif; --serif: "Noto Serif Devanagari", serif; --sans: "Inter Tight", "Noto Sans Devanagari", sans-serif; }
+html:lang(hi) .cond { font-weight: 800; }
+html:lang(zh-Hans) { --cond: "Noto Sans SC", sans-serif; --serif: "Noto Serif SC", serif; --sans: "Inter Tight", "Noto Sans SC", sans-serif; }
+html:lang(ja) { --cond: "Noto Sans JP", sans-serif; --serif: "Noto Serif JP", serif; --sans: "Inter Tight", "Noto Sans JP", sans-serif; }
+html:lang(ko) { --cond: "Noto Sans KR", sans-serif; --serif: "Noto Serif KR", serif; --sans: "Inter Tight", "Noto Sans KR", sans-serif; }
+html:lang(zh-Hans) .cond, html:lang(ja) .cond, html:lang(ko) .cond { font-weight: 900; }
+/* Taller scripts need more room between lines than the tight poster setting. */
+html:lang(ar) .display, html:lang(hi) .display, html:lang(zh-Hans) .display,
+html:lang(ja) .display, html:lang(ko) .display { line-height: 1.2; }
+html:lang(ar) .cond, html:lang(hi) .cond, html:lang(zh-Hans) .cond,
+html:lang(ja) .cond, html:lang(ko) .cond { line-height: 1.15 !important; }
+html:lang(ar) em, html:lang(hi) em, html:lang(zh-Hans) em, html:lang(ja) em, html:lang(ko) em { font-style: normal; }
+
 /* ---------- Breakpoints ---------- */
 
 @media (max-width: 899px) { .header-nav { display: none; } }

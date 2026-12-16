@@ -13,6 +13,7 @@
  * 10. Timeline: scroll timecode, playhead, word band, manifesto
  * 11. Play cursor over films
  * 12. Film previews: black and white to colour, muted clip on hover
+ * 13. Languages: the switch menu, and offering the visitor's own language
  */
 (function () {
   'use strict';
@@ -20,6 +21,10 @@
   var doc = document.documentElement;
   doc.classList.add('js');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Translated pages carry their words for this script in window.SS_T
+  // (made by i18n/build.py). English pages have none, so t() returns the English.
+  var T = window.SS_T || {};
+  var t = function (s) { return T[s] || s; };
 
   /* 1. Header ------------------------------------------------------------ */
   var header = document.querySelector('.site-header');
@@ -43,7 +48,7 @@
     var setMenu = function (open) {
       document.body.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.querySelector('.menu-word').textContent = open ? 'Close' : 'Menu';
+      toggle.querySelector('.menu-word').textContent = open ? t('Close') : t('Menu');
       menu.setAttribute('aria-hidden', String(!open));
       if (open) { var first = menu.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
     };
@@ -99,11 +104,11 @@
     player.className = 'player';
     player.setAttribute('role', 'dialog');
     player.setAttribute('aria-modal', 'true');
-    player.setAttribute('aria-label', 'Video player');
+    player.setAttribute('aria-label', t('Video player'));
     player.innerHTML =
       '<span class="player-title label"></span>' +
-      '<button type="button" class="player-close">Close &times;</button>' +
-      '<a class="player-out label" target="_blank" rel="noopener">Watch on YouTube &nearr;</a>' +
+      '<button type="button" class="player-close">' + t('Close') + ' &times;</button>' +
+      '<a class="player-out label" target="_blank" rel="noopener">' + t('Watch on YouTube') + ' &nearr;</a>' +
       '<div class="player-box"></div>';
     document.body.appendChild(player);
     playerBox = player.querySelector('.player-box');
@@ -118,7 +123,7 @@
     playerTitle.textContent = title || '';
     player.querySelector('.player-out').href = (vertical ? 'https://youtube.com/shorts/' : 'https://youtu.be/') + encodeURIComponent(id);
     playerBox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + (title || 'Video').replace(/"/g, '&quot;') +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + (title || t('Video')).replace(/"/g, '&quot;') +
       '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     player.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -253,14 +258,14 @@
     var submit = form.querySelector('button[type="submit"]');
     var key = (form.getAttribute('data-access-key') || '').trim();
     var connected = key && key.indexOf('PASTE') === -1;
-    var fallbackHtml = 'You can also email <a href="mailto:jeftenotwstudios@gmail.com">jeftenotwstudios@gmail.com</a> or <a href="https://wa.me/27761708151" target="_blank" rel="noopener">WhatsApp us</a>.';
+    var fallbackHtml = t('You can also email <a href="mailto:jeftenotwstudios@gmail.com">jeftenotwstudios@gmail.com</a> or <a href="https://wa.me/27761708151" target="_blank" rel="noopener">WhatsApp us</a>.');
     var say = function (state, html) { status.setAttribute('data-state', state); status.innerHTML = html; };
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       if (!connected) {
-        say('error', 'This form isn&rsquo;t switched on yet, so nothing was sent. ' + fallbackHtml);
+        say('error', t('This form isn’t switched on yet, so nothing was sent.') + ' ' + fallbackHtml);
         return;
       }
       var data = Object.fromEntries(new FormData(form));
@@ -269,10 +274,11 @@
       data.access_key = key;
       data.subject = 'New project enquiry from ' + (data.name || 'the website');
       data.from_name = 'SonderScene website';
+      data.language = doc.lang || 'en'; // which version of the site they wrote from
       data.replyto = data.email;
 
       submit.disabled = true;
-      say('', 'Sending&hellip;');
+      say('', t('Sending…'));
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -282,12 +288,12 @@
         .then(function (res) {
           if (res.ok && res.body && res.body.success) {
             form.reset();
-            say('ok', 'Thank you. Your message is with us, and we&rsquo;ll be in touch soon.');
+            say('ok', t('Thank you. Your message is with us, and we’ll be in touch soon.'));
           } else {
-            say('error', 'Sorry, that didn&rsquo;t send. ' + fallbackHtml);
+            say('error', t('Sorry, that didn’t send.') + ' ' + fallbackHtml);
           }
         })
-        .catch(function () { say('error', 'Sorry, that didn&rsquo;t send. ' + fallbackHtml); })
+        .catch(function () { say('error', t('Sorry, that didn’t send.') + ' ' + fallbackHtml); })
         .then(function () { submit.disabled = false; });
     });
   }
@@ -307,7 +313,10 @@
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach(function (part) {
+          // Chinese and Japanese have no spaces, so they light up a character at a time.
+          var parts = /^(zh|ja)/.test(doc.lang) ? (child.textContent.match(/\s+|\S/g) || [])
+                                                 : child.textContent.split(/(\s+)/);
+          parts.forEach(function (part) {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             var span = document.createElement('span');
@@ -369,7 +378,8 @@
       var cur = document.createElement('div');
       cur.className = 'cursor';
       cur.setAttribute('aria-hidden', 'true');
-      cur.innerHTML = '<span class="cursor-in">Play</span>';
+      cur.innerHTML = '<span class="cursor-in"></span>';
+      cur.firstChild.textContent = t('Play');
       document.body.appendChild(cur);
       var tx = -200, ty = -200, cx = -200, cy = -200, running = false;
       var follow = function () {
@@ -509,5 +519,65 @@
     });
     window.addEventListener('blur', stopPreview);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stopPreview(); });
+  }
+
+  /* 13. Languages ---------------------------------------------------------
+     The switch in the header is a plain <details> list of links, so it works
+     without this script. Here it closes on a click outside or Escape, and a
+     visitor whose browser asks for another language we have gets one small
+     offer at the bottom of the screen. It never redirects. Picking a language
+     or saying no thanks is remembered, and the offer doesn't come back. */
+  var langSwitch = document.querySelector('[data-lang-switch]');
+  if (langSwitch) {
+    var store = function (code) { try { localStorage.setItem('ss-lang', code); } catch (e) {} };
+    var stored = null;
+    try { stored = localStorage.getItem('ss-lang'); } catch (e) {}
+    var langLinks = Array.prototype.slice.call(langSwitch.querySelectorAll('a[data-lang]'));
+    var current = 'en';
+    var byCode = {};
+    langLinks.forEach(function (a) {
+      byCode[a.getAttribute('data-lang')] = a;
+      if (a.hasAttribute('aria-current')) current = a.getAttribute('data-lang');
+      a.addEventListener('click', function () { store(a.getAttribute('data-lang')); });
+    });
+    document.addEventListener('click', function (e) {
+      if (langSwitch.open && !langSwitch.contains(e.target)) langSwitch.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && langSwitch.open) {
+        langSwitch.open = false;
+        langSwitch.querySelector('summary').focus();
+      }
+    });
+
+    var wanted = null;
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < prefs.length && !wanted; i++) {
+      var p = String(prefs[i]).toLowerCase();
+      if (/^zh-(tw|hk|mo|hant)/.test(p)) continue; // traditional Chinese readers: no simplified offer
+      var base = p.split('-')[0];
+      if (byCode[base]) wanted = base;
+    }
+    if (!stored && wanted && wanted !== current) {
+      var link = byCode[wanted];
+      var offer = document.createElement('div');
+      offer.className = 'lang-offer';
+      offer.setAttribute('lang', link.getAttribute('lang'));
+      if (wanted === 'ar') offer.setAttribute('dir', 'rtl');
+      offer.innerHTML = '<a class="lang-offer-go"></a><button type="button" class="lang-offer-no label"></button>';
+      var go = offer.querySelector('a');
+      go.href = link.getAttribute('href') + window.location.search + window.location.hash;
+      go.textContent = link.getAttribute('data-offer');
+      go.addEventListener('click', function () { store(wanted); });
+      var no = offer.querySelector('button');
+      no.textContent = link.getAttribute('data-no');
+      no.addEventListener('click', function () {
+        store(current);
+        offer.classList.remove('is-in');
+        setTimeout(function () { offer.remove(); }, 500);
+      });
+      document.body.appendChild(offer);
+      setTimeout(function () { offer.classList.add('is-in'); }, 900);
+    }
   }
 })();
