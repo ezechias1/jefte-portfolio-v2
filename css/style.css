@@ -963,8 +963,8 @@ html:lang(ar) {
   --sans: "Inter Tight", "Noto Sans Arabic", sans-serif;
 }
 html:lang(ar) .cond { font-weight: 800; }
-/* Arabic letters join up, so spacing them out breaks the words. */
-html:lang(ar) body, html:lang(ar) body * { letter-spacing: 0 !important; }
+/* Arabic and Hindi letters join up, so spacing them out breaks the words. */
+html:lang(ar) body, html:lang(ar) body *:not(.wordmark, .footer-mark), html:lang(hi) body, html:lang(hi) body *:not(.wordmark, .footer-mark) { letter-spacing: 0 !important; }
 html:lang(hi) { --cond: "Noto Sans Devanagari", sans-serif; --serif: "Noto Serif Devanagari", serif; --sans: "Inter Tight", "Noto Sans Devanagari", sans-serif; }
 html:lang(hi) .cond { font-weight: 800; }
 html:lang(zh-Hans) { --cond: "Noto Sans SC", sans-serif; --serif: "Noto Serif SC", serif; --sans: "Inter Tight", "Noto Sans SC", sans-serif; }
@@ -977,6 +977,10 @@ html:lang(ja) .display, html:lang(ko) .display { line-height: 1.2; }
 html:lang(ar) .cond, html:lang(hi) .cond, html:lang(zh-Hans) .cond,
 html:lang(ja) .cond, html:lang(ko) .cond { line-height: 1.15 !important; }
 html:lang(ar) em, html:lang(hi) em, html:lang(zh-Hans) em, html:lang(ja) em, html:lang(ko) em { font-style: normal; }
+/* Keep words and phrases whole when a heading wraps */
+html:lang(ja) :is(h1, h2, h3, .display, .cond) { word-break: auto-phrase; text-wrap: balance; }
+html:lang(ko) :is(h1, h2, h3, p, li, a, .display, .cond) { word-break: keep-all; }
+html:lang(zh-Hans) :is(h1, h2, h3, .display, .cond) { text-wrap: balance; }
 
 /* ---------- Breakpoints ---------- */
 
