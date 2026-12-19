@@ -541,7 +541,7 @@
       a.addEventListener('click', function () { store(a.getAttribute('data-lang')); });
     });
     document.addEventListener('click', function (e) {
-      if (langSwitch.open && !langSwitch.contains(e.target)) langSwitch.open = false;
+      if (langSwitch.open && (!langSwitch.contains(e.target) || e.target === langSwitch)) langSwitch.open = false;
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && langSwitch.open) {
