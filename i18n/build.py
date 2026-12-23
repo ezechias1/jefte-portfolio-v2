@@ -8,8 +8,13 @@ source. This script:
      them and saves the list to i18n/translations/en.json,
   2. builds a copy of each page in every language in i18n/languages.json
      (fr/index.html, fr/work.html, ...) from i18n/translations/<code>.json,
-  3. adds the language switch and the hreflang tags to every page,
-  4. rewrites sitemap.xml with every language.
+  3. adds the language switch to every page,
+  4. rewrites sitemap.xml with the English pages only.
+
+Only the English site is shown in Google. The translated pages are for
+visitors who pick a language with the switch: each one carries a
+"noindex" tag, they are left out of the sitemap, and no page points
+search engines at them (no hreflang).
 
 Text that has no translation yet stays in English on that language's page,
 and the script lists it, so nothing ever breaks.
@@ -135,10 +140,10 @@ def localise_href(href, code):
 # ---------- the parts added to every page ----------
 
 def head_block(page, lang, langs, t):
-    lines = ['<link rel="alternate" hreflang="en" href="%s">' % url_for(page, "en")]
-    for l in langs:
-        lines.append('<link rel="alternate" hreflang="%s" href="%s">' % (l["hreflang"], url_for(page, l["code"])))
-    lines.append('<link rel="alternate" hreflang="x-default" href="%s">' % url_for(page, "en"))
+    lines = []
+    if lang:
+        # Keep translated pages out of search results; visitors still reach them with the switch.
+        lines.append('<meta name="robots" content="noindex, follow">')
     if lang and lang.get("fonts"):
         lines.append('<link href="https://fonts.googleapis.com/css2?%s&display=swap" rel="stylesheet">'
                      % lang["fonts"].replace("&", "&amp;"))
@@ -258,21 +263,15 @@ def translate_page(source, page, lang, t, missing):
 
 def sitemap(langs):
     today = datetime.date.today().isoformat()
-    codes = ["en"] + [l["code"] for l in langs]
-    hreflang = {"en": "en", **{l["code"]: l["hreflang"] for l in langs}}
+    # English pages only: the translated pages are kept out of search results.
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for page in PAGES:
-        for c in codes:
-            out.append("  <url>")
-            out.append("    <loc>%s</loc>" % url_for(page, c))
-            out.append("    <lastmod>%s</lastmod>" % today)
-            for c2 in codes:
-                out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (hreflang[c2], url_for(page, c2)))
-            out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url_for(page, "en"))
-            out.append("    <priority>%s</priority>" % ("1.0" if page == "index.html" and c == "en" else "0.8"))
-            out.append("  </url>")
+        out.append("  <url>")
+        out.append("    <loc>%s</loc>" % url_for(page, "en"))
+        out.append("    <lastmod>%s</lastmod>" % today)
+        out.append("    <priority>%s</priority>" % ("1.0" if page == "index.html" else "0.8"))
+        out.append("  </url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
 

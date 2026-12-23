@@ -12,8 +12,11 @@ The English pages in the top folder (`index.html`, `work.html`, `about.html`,
 - `translations/<code>.json` holds the same pieces in that language.
 - `build.py` reads the English pages, swaps in each translation and writes
   `/<code>/index.html`, `/<code>/work.html` and so on. It also adds the language
-  switch, the tags that tell Google which page is in which language, and a new
-  `sitemap.xml`.
+  switch and a new `sitemap.xml`.
+
+Only the English site shows in Google search. Every translated page has a
+"noindex" tag, the sitemap lists the English pages only, and no page points
+search engines at the translations. Visitors still reach them with the switch.
 
 Names stay as they are in every language: SonderScene, Jefte Mulamba, film
 titles, client names, email addresses and social handles.
